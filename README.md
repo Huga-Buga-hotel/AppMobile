@@ -9,7 +9,7 @@ Aplicativo Android do **Huga Buga Hotel** (projeto de conclusão de curso). Cons
 ## 🦖 Funcionalidades
 
 1. **Cavernas:** catálogo e busca por datas e tribo (só aparecem cavernas com toca livre), filtros, detalhe com fotos e comodidades, cotação da estadia e favoritos (com conta).
-2. **Conta:** login, cadastro (nome, e-mail, celular, CPF), "esqueci a senha", renovação automática do token, perfil, membros da tribo, idioma (sincronizado com o perfil) e histórico de pagamentos.
+2. **Conta:** login, cadastro (nome, e-mail, celular, CPF), "esqueci a senha", renovação automática do token, perfil, membros da tribo, idioma (português ou inglês, sincronizado com o perfil) e histórico de pagamentos.
 3. **Reserva e checkout:**
    - Passo 1: responsável (nome, e-mail, celular, CPF) e idade das crianças.
    - Passo 2: extras e **combo quarto + Banquete** (jantar todas as noites, no horário escolhido).
@@ -19,7 +19,7 @@ Aplicativo Android do **Huga Buga Hotel** (projeto de conclusão de curso). Cons
 4. **Minhas reservas:** abas Próximas / Passadas / Canceladas com contagem, cancelamento (com reembolso/multa calculados pela API) e **avaliação** da estadia (nota, comentário e até 5 fotos de até 25 MB).
 5. **Experiências:** catálogo, horários com vagas por dia da estadia, agendamento para N pessoas, cancelamento (até 4 h antes) e aviso de vaga. O valor vai para a conta da toca (pago no hotel).
 6. **O Banquete:** turnos, cardápio por aba e reserva de mesa — de hóspede (com desconto) ou de visitante de fora — com horários LIVRE/LOTADO (salão de 50 lugares).
-7. **Ajuda e Xamã:** tópicos de ajuda e chatbot (contrato provisório, ver "Pendências").
+7. **Ajuda e Bugão:** tópicos de ajuda e chat com o Bugão, o assistente do hotel, por texto ou voz (gravação m4a de até 2 min). O app fala só com o backend (`/api/v1/chat`), que repassa para o chatbot; ao fechar a tela, a conversa é apagada.
 
 ## 🛠️ Tecnologias
 
@@ -81,12 +81,11 @@ app/src/main/java/com/example/hugabugahotel/
 ├── data/api/     ApiClient (URL por build, token, refresh), HugaBugaApi (rotas), ApiErrors, SessionManager
 ├── data/model/   DTOs espelhando os records do backend (centavos e datas ISO)
 ├── ui/           Telas por área: home, caverns, checkout, account, experiences, banquet, states, auth
-└── util/         Formatos (R$ e datas), Uploads (fotos), LanguageManager, QrCodeUtils, AppScope
+└── util/         Formatos (R$ e datas), Uploads (fotos), LanguageManager e Idiomas, QrCodeUtils, AppScope
 app/src/main/res-*/  Recursos separados por área (home, caverns, checkout, account, experiences, states)
 ```
 
 ## ⏳ Pendências conhecidas
 
-- **Chatbot (Xamã):** as rotas `POST /chat` e `DELETE /chat/{id_sessao}` ainda serão alinhadas ao repositório do chatbot.
 - **Login com Google/Apple:** os botões são só visuais (exigem credenciais OAuth).
 - **Notificações:** são locais (ex.: alerta de vaga criado). O backend não tem caixa de notificações nem push.
