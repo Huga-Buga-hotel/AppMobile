@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Testes unitários e build debug
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # O daemon do Gradle pede JDK 25 (gradle/gradle-daemon-jvm.properties); o Android SDK já vem no runner
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Testes unitários (inclui o contrato com a API)
+        run: ./gradlew :app:testDebugUnitTest
+
+      - name: Build do APK debug
+        run: ./gradlew :app:assembleDebug
