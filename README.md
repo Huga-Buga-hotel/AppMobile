@@ -42,6 +42,18 @@ Descubra o IP do computador (ex.: `192.168.0.10`) e gere o debug com:
 ./gradlew installDebug -Phugabuga.apiUrlDebug=http://192.168.0.10:8080/api/v1/
 ```
 
+### Celular físico pelo cabo USB
+
+Redirecione a porta do celular para o computador e use `localhost`:
+
+```bash
+adb reverse tcp:8080 tcp:8080
+./gradlew installDebug -Phugabuga.apiUrlDebug=http://localhost:8080/api/v1/
+```
+
+> Para não digitar o `-P` toda vez, coloque `hugabuga.apiUrlDebug=...` no **seu** `~/.gradle/gradle.properties`.
+> Não coloque no `gradle.properties` do projeto: ele é versionado e quebraria o emulador dos colegas.
+
 ### Build de produção (AWS)
 
 O release só aceita **HTTPS** (`usesCleartextTraffic=false`). Informe a URL pública da API:
