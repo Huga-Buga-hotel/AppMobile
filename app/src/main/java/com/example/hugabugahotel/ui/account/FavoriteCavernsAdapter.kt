@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
+import com.example.hugabugahotel.data.api.ApiClient
 import com.example.hugabugahotel.R
 import com.example.hugabugahotel.data.model.CavernSummary
 import com.example.hugabugahotel.ui.caverns.CavernDetailActivity
@@ -51,7 +52,7 @@ class FavoriteCavernsAdapter(
         val context = holder.itemView.context
 
         if (!cavern.fotoUrl.isNullOrEmpty()) {
-            holder.ivCavernPhoto?.load(cavern.fotoUrl) {
+            holder.ivCavernPhoto?.load(ApiClient.urlArquivo(cavern.fotoUrl)) {
                 crossfade(true)
                 listener(
                     onSuccess = { _, _ -> holder.ivPlaceholderIcon?.visibility = View.GONE },

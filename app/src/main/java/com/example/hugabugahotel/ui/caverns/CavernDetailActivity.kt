@@ -34,6 +34,8 @@ class CavernDetailActivity : AppCompatActivity() {
     private var cavernSlug: String = "toca-do-mamute"
     private var cavernId: String = ""
     private var isFavorited = false
+    private var fotos: List<String> = emptyList() // URLs completas das fotos da caverna
+    private var fotoAtual = 0
 
     private var checkInDisplay: String = ""
     private var checkOutDisplay: String = ""
@@ -376,10 +378,11 @@ class CavernDetailActivity : AppCompatActivity() {
             totalEstadiaCentavos = cavern.precoBaseCentavos * noitesEstadia
         }
 
-        val fotos = detail.fotos
-        val fotoUrl = fotos.firstOrNull()?.url ?: cavern.fotoUrl
-        carregarFoto(fotoUrl)
-        binding.tvPhotoCount.text = if (fotos.isNotEmpty()) "1 / ${fotos.size}" else "1 / 1"
+        fotos = detail.fotos.mapNotNull { ApiClient.urlArquivo(it.url) }
+            .ifEmpty { listOfNotNull(ApiClient.urlArquivo(cavern.fotoUrl)) }
+        mostrarFoto(0)
+        // toque na foto: passa para a próxima (o contador "1 / 3" acompanha)
+        binding.ivDetailPhoto.setOnClickListener { if (fotos.size > 1) mostrarFoto((fotoAtual + 1) % fotos.size) }
 
         // Comodidades / Destaques
         binding.gridComodidades.removeAllViews()
@@ -403,6 +406,12 @@ class CavernDetailActivity : AppCompatActivity() {
         binding.tvRulePets.text = if (cavern.aceitaPets) "🐾 Aceita animais de estimação" else "❌ Não aceita animais de estimação"
 
         updateBookingSummaryUi()
+    }
+
+    private fun mostrarFoto(indice: Int) {
+        fotoAtual = indice
+        carregarFoto(fotos.getOrNull(indice))
+        binding.tvPhotoCount.text = "${indice + 1} / ${fotos.size.coerceAtLeast(1)}"
     }
 
     private fun carregarFoto(fotoUrl: String?) {
