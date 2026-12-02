@@ -4,6 +4,7 @@ import android.content.Context
 import com.example.hugabugahotel.BuildConfig
 import com.example.hugabugahotel.data.model.LoginResponse
 import com.example.hugabugahotel.data.model.RefreshRequest
+import com.example.hugabugahotel.util.Urls
 import com.google.gson.Gson
 import okhttp3.Authenticator
 import okhttp3.Interceptor
@@ -44,6 +45,9 @@ object ApiClient {
 
     /** Raiz do servidor (sem /api/v1/), para montar URLs relativas como as fotos das avaliações. */
     fun getServerRoot(): String = baseUrl.substringBefore("/api/")
+
+    /** Foto com caminho relativo da API -> URL completa no servidor (ver Urls.arquivo). */
+    fun urlArquivo(caminho: String?): String? = Urls.arquivo(getServerRoot(), caminho)
 
     fun getApi(context: Context): HugaBugaApi {
         val appContext = context.applicationContext
