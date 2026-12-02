@@ -12,6 +12,7 @@ import com.example.hugabugahotel.data.model.PreferenciasDto
 import kotlinx.coroutines.launch
 import com.example.hugabugahotel.databinding.ActivityLanguageBinding
 import com.example.hugabugahotel.ui.home.HomeActivity
+import com.example.hugabugahotel.util.Idiomas
 import com.example.hugabugahotel.util.LanguageManager
 
 class LanguageActivity : AppCompatActivity() {
@@ -37,9 +38,8 @@ class LanguageActivity : AppCompatActivity() {
             sessionManager.saveLanguage(lang)
             // Com conta, o idioma também fica salvo no perfil
             if (sessionManager.isLoggedIn()) {
-                val idiomaApi = if (lang == "en") "en" else "pt-BR"
                 AppScope.launch {
-                    runCatching { ApiClient.getApi(applicationContext).atualizarPreferencias(PreferenciasDto(idioma = idiomaApi)) }
+                    runCatching { ApiClient.getApi(applicationContext).atualizarPreferencias(PreferenciasDto(idioma = Idiomas.paraPerfil(lang))) }
                 }
             }
             Toast.makeText(this, "Idioma alterado com sucesso!", Toast.LENGTH_SHORT).show()
