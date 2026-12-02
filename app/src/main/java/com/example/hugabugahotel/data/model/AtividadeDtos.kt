@@ -37,6 +37,22 @@ data class SessaoAtividade(
     val esgotada: Boolean
 )
 
+/** GET /atividades/sessoes?data=: sessões de todas as atividades em um dia (o id da sessão é sessaoId). */
+data class SessaoDoDia(
+    val sessaoId: String,
+    val atividadeId: String,
+    val atividade: String,
+    /** CRIANCAS, FAMILIA, AVENTURA, NOITE ou ADULTOS. */
+    val categoria: String,
+    /** ISO 8601 com fuso. */
+    val inicio: String,
+    val duracaoMin: Int,
+    val precoCentavos: Long,
+    val vagasTotais: Int,
+    val vagasLivres: Int,
+    val esgotada: Boolean
+)
+
 data class AgendamentoRequest(
     val sessaoId: String,
     val quantidade: Int = 1

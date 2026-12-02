@@ -1,0 +1,44 @@
+{
+  "reserva": {
+    "codigo": "HB-T5WP",
+    "status": "CONFIRMADA",
+    "cavernaId": "16544f3d-ee6b-4fa2-9b98-e024460e51ed",
+    "cavernaNome": "Gruta do Casal",
+    "unidadeCodigo": "G-01",
+    "checkIn": "2026-12-22",
+    "checkOut": "2026-12-25",
+    "noites": 3,
+    "adultos": 2,
+    "criancas": 0,
+    "expiraEm": "2026-12-02T10:44:11.656876-03:00",
+    "prorrogada": false,
+    "responsavelNome": "Teste Silva",
+    "responsavelEmail": "teste@example.com",
+    "celular": "+55 54 99999-0000",
+    "hospedes": [
+      {
+        "nome": "Teste Silva",
+        "tipo": "ADULTO",
+        "idade": null
+      },
+      {
+        "nome": "Outra Pessoa",
+        "tipo": "ADULTO",
+        "idade": null
+      }
+    ],
+    "extras": [],
+    "combo": null,
+    "cupom": null,
+    "pedidoEspecial": null,
+    "lateCheckout": false,
+    "valorDiarias": 136500,
+    "valorExtras": 0,
+    "valorCombo": 0,
+    "desconto": 0,
+    "total": 136500,
+    "pago": false,
+    "checkinOnlineEm": null
+  },
+  "diferencaCentavos": 58500
+}

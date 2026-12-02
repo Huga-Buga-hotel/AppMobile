@@ -98,11 +98,26 @@ data class PaginaRelatos(
     val total: Long
 )
 
+/** Categoria (ou outra opção do filtro) com a quantidade de cavernas: {"valor": "FAMILIA", "quantidade": 1}. */
+data class OpcaoContagem(
+    val valor: String,
+    val quantidade: Long
+)
+
+/** GET /cavernas/filtros: opções da barra de filtros e as regras de tempo de estadia. */
 data class CavernasFiltrosResponse(
-    val categorias: List<String> = emptyList(),
+    val categorias: List<OpcaoContagem> = emptyList(),
+    val precoMinCentavos: Long = 0,
+    val precoMaxCentavos: Long = 0,
     val comodidades: List<ComodidadeItem> = emptyList(),
+    val capacidadeMaxima: Int = 0,
+    /** nota, menor_preco ou maior_preco. */
+    val ordens: List<String> = emptyList(),
     val minNoites: Int = 1,
     val maxNoites: Int = 30,
-    val antecedenciaMaxDias: Int = 365
+    val antecedenciaMaxDias: Int = 365,
+    /** HH:mm */
+    val horarioCheckIn: String? = null,
+    val horarioCheckOut: String? = null
 )
 

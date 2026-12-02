@@ -19,8 +19,9 @@ class ExampleUnitTest {
     }
 
     @Test
-    fun apiClient_defaultBaseUrl_pointsToLocalhost() {
-        assertEquals("http://localhost:8080/api/v1/", ApiClient.getBaseUrl())
+    fun apiClient_defaultBaseUrl_vemDoBuild() {
+        // debug: 10.0.2.2 (o computador visto pelo emulador), a menos que hugabuga.apiUrlDebug seja passado
+        assertEquals(BuildConfig.API_BASE_URL, ApiClient.getBaseUrl())
     }
 
     @Test
@@ -28,8 +29,8 @@ class ExampleUnitTest {
         ApiClient.setBaseUrl("http://192.168.1.100:8080/api/v1")
         assertEquals("http://192.168.1.100:8080/api/v1/", ApiClient.getBaseUrl())
 
-        // Reset back to localhost
-        ApiClient.setBaseUrl("http://localhost:8080/api/v1/")
+        // Volta para a URL do build: o ApiClient é um singleton compartilhado pelos testes
+        ApiClient.setBaseUrl(BuildConfig.API_BASE_URL)
     }
 
     @Test

@@ -1,0 +1,26 @@
+[
+  {
+    "sessaoId": "8c7905ef-671a-484f-aa5a-1befefc9feca",
+    "atividadeId": "126a6915-26d3-498a-83fa-e9f96f8295f5",
+    "atividade": "Trilha dos mamutes",
+    "categoria": "AVENTURA",
+    "inicio": "2026-12-05T08:00:00-03:00",
+    "duracaoMin": 120,
+    "precoCentavos": 6000,
+    "vagasTotais": 10,
+    "vagasLivres": 3,
+    "esgotada": false
+  },
+  {
+    "sessaoId": "851c7ef7-6aef-4b88-9e9d-838d19ded24d",
+    "atividadeId": "fa0ae0f3-9349-4a85-81a4-55205eed682a",
+    "atividade": "Escavação de ovo de dino",
+    "categoria": "CRIANCAS",
+    "inicio": "2026-12-05T09:00:00-03:00",
+    "duracaoMin": 60,
+    "precoCentavos": 0,
+    "vagasTotais": 8,
+    "vagasLivres": 5,
+    "esgotada": false
+  }
+]
