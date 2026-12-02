@@ -17,6 +17,7 @@ import com.example.hugabugahotel.data.api.SessionManager
 import com.example.hugabugahotel.data.model.*
 import com.example.hugabugahotel.databinding.ActivityAuthBinding
 import com.example.hugabugahotel.ui.home.HomeActivity
+import com.example.hugabugahotel.util.Idiomas
 import com.example.hugabugahotel.util.LanguageManager
 import com.example.hugabugahotel.util.Mascaras
 import com.example.hugabugahotel.util.Mascaras.mascaraCpf
@@ -118,8 +119,9 @@ class AuthActivity : AppCompatActivity() {
         }
     }
 
-    private fun entrar(body: LoginResponse, email: String, boasVindas: String) {
-        SessionManager(this).saveSession(
+    private suspend fun entrar(body: LoginResponse, email: String, boasVindas: String, contaNova: Boolean) {
+        val session = SessionManager(this)
+        session.saveSession(
             accessToken = body.accessToken,
             refreshToken = body.refreshToken,
             userId = body.usuarioId,
@@ -127,9 +129,28 @@ class AuthActivity : AppCompatActivity() {
             userEmail = email,
             role = body.role
         )
+        sincronizarIdioma(session, contaNova)
         Toast.makeText(this, boasVindas, Toast.LENGTH_SHORT).show()
         startActivity(Intent(this, HomeActivity::class.java))
         finish()
+    }
+
+    /**
+     * O idioma fica salvo no perfil (/me/preferencias), igual no site.
+     *  - login: aplica o idioma do perfil no app (espanhol não existe no app: mantém o atual);
+     *  - conta nova: o perfil nasce em pt-BR, então leva para ele o idioma que o app já está usando.
+     * Uma falha aqui nunca impede a entrada.
+     */
+    private suspend fun sincronizarIdioma(session: SessionManager, contaNova: Boolean) {
+        runCatching {
+            val api = ApiClient.getApi(this)
+            if (contaNova) {
+                api.atualizarPreferencias(PreferenciasDto(idioma = Idiomas.paraPerfil(session.getLanguage())))
+            } else {
+                val r = api.getPreferencias()
+                Idiomas.doPerfil(r.body()?.idioma)?.takeIf { r.isSuccessful }?.let { session.saveLanguage(it) }
+            }
+        }
     }
 
     private fun realizarLogin() {
@@ -146,7 +167,7 @@ class AuthActivity : AppCompatActivity() {
                 val response = ApiClient.getApi(this@AuthActivity).login(LoginRequest(email, senha))
                 val body = response.body()
                 if (response.isSuccessful && body != null) {
-                    entrar(body, email, "Uga! Bem-vindo de volta, ${body.nome}!")
+                    entrar(body, email, "Uga! Bem-vindo de volta, ${body.nome}!", contaNova = false)
                 } else {
                     mostrarErro(ApiErrors.mensagem(response))
                 }
@@ -187,7 +208,7 @@ class AuthActivity : AppCompatActivity() {
                 val response = ApiClient.getApi(this@AuthActivity).cadastro(request)
                 val body = response.body()
                 if (response.isSuccessful && body != null) {
-                    entrar(body, email, "Conta criada! Uga, ${body.nome}!")
+                    entrar(body, email, "Conta criada! Uga, ${body.nome}!", contaNova = true)
                 } else {
                     mostrarErro(ApiErrors.mensagem(response))
                 }
