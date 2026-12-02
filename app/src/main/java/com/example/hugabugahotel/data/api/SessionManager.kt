@@ -100,8 +100,11 @@ class SessionManager(context: Context) {
 
     fun saveLanguage(lang: String) = prefs.edit().putString(KEY_LANGUAGE, lang).apply()
 
+    /** "pt" ou "en". Sem escolha salva (ou com um valor antigo, como o extinto "cave"), segue o idioma do aparelho. */
     fun getLanguage(): String {
-        return "pt"
+        prefs.getString(KEY_LANGUAGE, null)?.takeIf { it == "pt" || it == "en" }?.let { return it }
+        val sysLang = java.util.Locale.getDefault().language.lowercase(java.util.Locale.ROOT)
+        return if (sysLang.startsWith("en")) "en" else "pt"
     }
 
     fun saveBaseUrl(url: String) = prefs.edit().putString(KEY_BASE_URL, url).apply()

@@ -81,7 +81,6 @@ class HomeActivity : AppCompatActivity() {
         val total = adultCount + childCount
         val lang = SessionManager(this).getLanguage()
         val tribeStr = when (lang) {
-            "cave" -> "$total na toca ($adultCount caç., $childCount caverninhas)"
             "en" -> "$total in tribe ($adultCount ad., $childCount ch.)"
             else -> "$total na tribo ($adultCount ad., $childCount cri.)"
         }

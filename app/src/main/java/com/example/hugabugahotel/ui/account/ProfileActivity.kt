@@ -129,6 +129,10 @@ class ProfileActivity : AppCompatActivity() {
             startActivity(Intent(this, NotificationsActivity::class.java))
         }
 
+        binding.menuLanguage.setOnClickListener {
+            startActivity(Intent(this, LanguageActivity::class.java))
+        }
+
         binding.menuHelp.setOnClickListener {
             startActivity(Intent(this, HelpActivity::class.java))
         }

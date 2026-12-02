@@ -10,7 +10,6 @@ object LanguageManager {
     fun get(context: android.content.Context, key: String): String {
         val lang = SessionManager(context).getLanguage()
         return when (lang) {
-            "cave" -> getCave(key)
             "en" -> getEn(key)
             else -> getPt(key)
         }
@@ -98,84 +97,7 @@ object LanguageManager {
             "auth_btn_login" -> "Entrar na caverna"
             "auth_btn_register" -> "Criar conta da Tribo"
             "auth_guest_link" -> "Continuar sem conta (Visitante da Tribo)"
-            else -> key
-        }
-    }
-
-    private fun getCave(key: String): String {
-        return when (key) {
-            "app_name" -> "Hotel Huga Buga da Pedra"
-            "home_title" -> "Início da Toca"
-            "caverns_title" -> "Cavernas da Tribo"
-            "bookings_title" -> "Minhas Toca-Reservas"
-            "profile_title" -> "Toca da Tribo"
-            "experiences_title" -> "Aventuras e Caçadas"
-            "banquet_title" -> "A Fogueira do Banquete"
-            "personal_data" -> "Pele e Pinturas (Dados)"
-            "tribe_members" -> "Caverninhas da Tribo"
-            "saved_payments" -> "Pedras de Troca (Pagamentos)"
-            "favorite_caverns" -> "Cavernas Preferidas da Caçada"
-            "notifications" -> "Sinais de Fumaça (Notificações)"
-            "language" -> "Língua dos Antigos · Uga-Uga"
-            "help" -> "Socorro do Bugão (Ajuda)"
-            "logout" -> "Fugir da Caverna"
-            "edit" -> "Polir"
-            "add" -> "+ Juntar"
-            "saved_payments_title" -> "Pedras de Troca Pagas"
-            "favorite_caverns_title" -> "Cavernas Preferidas"
-            "notifications_title" -> "Sinais de Fumaça da Tribo"
-            "language_title" -> "Língua dos Antigos"
-            "help_title" -> "Socorro do Bugão"
-            "empty_payments" -> "Nenhuma pedra trocada ainda"
-            "empty_favorites" -> "Nenhuma caverna na mira do porrete"
-            "empty_notifications" -> "Nenhum sinal de fumaça no horizonte"
-            "save_changes" -> "Guardar na Pedra"
-            "add_member_title" -> "Juntar Caçador à Toca"
-            "edit_profile_title" -> "Polir Informações"
-            "name_label" -> "Nome na Pedra"
-            "phone_label" -> "Sinal de Tambor (Celular)"
-            "birth_label" -> "Lua de Nascimento"
-            "offers_label" -> "Quero fumaça com ofertas da tribo"
-            "home_eyebrow" -> "BEM-VINDO À TOCA MAIS ANTIGA DA PEDRA"
-            "home_title_1" -> "Onde a pele de mamute encontra"
-            "home_title_2" -> "a era da pedra lixada"
-            "home_desc" -> "Curta tocas quentinhas de vulcão, banho de pedra quente e fogueira pra assar carne."
-            "home_cta" -> "Caçar Cavernas da Tribo"
-            "search_dates_label" -> "Tempo na Toca"
-            "search_tribe_label" -> "Caçadores na Toca"
-            "search_cta" -> "Achar Caverna Boa"
-            "home_photo_alt" -> "Foto: bocal da toca com tochas de fogo acesas no sol poente"
-            "home_rating" -> "4,9 · 3.200 histórias contadas na fogueira"
-            "home_badge" -> "Criança menor de 5 anos não paga pele e ganha porretinho de brinquedo"
-            "search_dates_value" -> "12 – 15 lua · 3 sóis na toca"
-            "search_tribe_value" -> "2 caçadores · 2 caverninhas"
-            "marquee_text" -> "PROMOÇÃO DA TOCA: Junte 3 sóis de estadia e ganhe banho de água quente no vulcão!"
-            "caverns_list_title" -> "Cavernas livres na toca"
-            "caverns_list_subtitle" -> "Escolha a toca que esquenta mais"
-            "chip_all" -> "Todas"
-            "chip_toca" -> "Toca"
-            "chip_fogueira" -> "Fogueira"
-            "chip_price" -> "Mais barato"
-            "caverns_alert" -> "Feriado na Toca: Todo mundo quer banho quente!"
-            "fav_added" -> "Adicionada à mira da tribo!"
-            "fav_removed" -> "Tirada da mira"
-            "nav_home" -> "Início"
-            "nav_caverns" -> "Cavernas"
-            "nav_experiences" -> "Caçadas"
-            "nav_reservations" -> "Tocas"
-            "nav_profile" -> "Toca"
-            "tab_upcoming" -> "Futuras"
-            "tab_past" -> "Antigas"
-            "tab_canceled" -> "Desfeitas"
-            "empty_bookings" -> "Nenhuma toca reservada na tribo"
-            "specs_format" -> "até %d · %d tocas · %d m²"
-            "total_suffix" -> "no total"
-            "btn_view_cavern" -> "Olhar Toca"
-            "auth_tab_login" -> "Entrar na Toca"
-            "auth_tab_register" -> "Criar Toca"
-            "auth_btn_login" -> "Entrar na caverna"
-            "auth_btn_register" -> "Criar conta na pedra"
-            "auth_guest_link" -> "Continuar sem conta (Visitante da Toca)"
+            "detail_location" -> "Huga Buga Hotel · Serra Gaúcha"
             else -> key
         }
     }
@@ -246,7 +168,7 @@ object LanguageManager {
             "tab_past" -> "Past"
             "tab_canceled" -> "Canceled"
             "empty_bookings" -> "No bookings found in the tribe"
-            "specs_format" -> "up` %d · %d beds · %d sq m"
+            "specs_format" -> "up to %d · %d beds · %d sq m"
             "total_suffix" -> "total"
             "btn_view_cavern" -> "View Cavern"
             "auth_tab_login" -> "Log In"
@@ -254,6 +176,7 @@ object LanguageManager {
             "auth_btn_login" -> "Enter Cavern"
             "auth_btn_register" -> "Create Tribe Account"
             "auth_guest_link" -> "Continue as Guest"
+            "detail_location" -> "Huga Buga Hotel · Serra Gaúcha, Brazil"
             else -> key
         }
     }

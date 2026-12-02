@@ -28,19 +28,14 @@ class LanguageActivity : AppCompatActivity() {
 
         val sessionManager = SessionManager(this)
         when (sessionManager.getLanguage()) {
-            "cave" -> binding.rbCave.isChecked = true
             "en" -> binding.rbEn.isChecked = true
             else -> binding.rbPt.isChecked = true
         }
 
         binding.rgLanguage.setOnCheckedChangeListener { _, checkedId ->
-            val lang = when (checkedId) {
-                R.id.rbCave -> "cave"
-                R.id.rbEn -> "en"
-                else -> "pt"
-            }
+            val lang = if (checkedId == R.id.rbEn) "en" else "pt"
             sessionManager.saveLanguage(lang)
-            // Com conta, o idioma também fica salvo no perfil (a linguagem "das cavernas" é só do app)
+            // Com conta, o idioma também fica salvo no perfil
             if (sessionManager.isLoggedIn()) {
                 val idiomaApi = if (lang == "en") "en" else "pt-BR"
                 AppScope.launch {
