@@ -152,7 +152,7 @@ interface HugaBugaApi {
     suspend fun alterarDatasReserva(
         @Path("codigo") codigo: String,
         @Body body: AlterarDatasRequest
-    ): Response<ReservaResponse>
+    ): Response<AlterarDatasResponse>
 
     /** Avaliação: multipart com nota (1 a 5), texto e até 5 fotos de até 25 MB. */
     @Multipart
@@ -172,7 +172,10 @@ interface HugaBugaApi {
     suspend fun getAtividadeDetail(@Path("id") id: String): Response<AtividadeItem>
 
     @GET("atividades/sessoes")
-    suspend fun getSessoesData(@Query("data") data: String): Response<List<SessaoAtividade>>
+    suspend fun getSessoesData(
+        @Query("data") data: String,
+        @Query("categoria") categoria: String? = null
+    ): Response<List<SessaoDoDia>>
 
     @GET("atividades/{id}/sessoes")
     suspend fun getSessoesAtividade(

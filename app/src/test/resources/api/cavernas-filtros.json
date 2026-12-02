@@ -1,0 +1,60 @@
+{
+  "categorias": [
+    {
+      "valor": "FAMILIA",
+      "quantidade": 1
+    },
+    {
+      "valor": "CASAL",
+      "quantidade": 2
+    },
+    {
+      "valor": "AMIGOS",
+      "quantidade": 1
+    },
+    {
+      "valor": "GRUPO",
+      "quantidade": 1
+    }
+  ],
+  "precoMinCentavos": 39000,
+  "precoMaxCentavos": 98000,
+  "comodidades": [
+    {
+      "id": "fogueira-privativa",
+      "nome": "Fogueira privativa",
+      "icone": "local_fire_department"
+    },
+    {
+      "id": "banheira-de-pedra",
+      "nome": "Banheira de pedra",
+      "icone": "bathtub"
+    },
+    {
+      "id": "vista-pro-vale",
+      "nome": "Vista pro vale",
+      "icone": "landscape"
+    },
+    {
+      "id": "berco-de-pele",
+      "nome": "Berço de pele",
+      "icone": "crib"
+    },
+    {
+      "id": "rede-de-descanso",
+      "nome": "Rede de descanso",
+      "icone": "weekend"
+    }
+  ],
+  "capacidadeMaxima": 8,
+  "ordens": [
+    "nota",
+    "menor_preco",
+    "maior_preco"
+  ],
+  "minNoites": 1,
+  "maxNoites": 30,
+  "antecedenciaMaxDias": 365,
+  "horarioCheckIn": "14:00",
+  "horarioCheckOut": "12:00"
+}

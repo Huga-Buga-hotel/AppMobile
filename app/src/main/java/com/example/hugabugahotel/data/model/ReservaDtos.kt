@@ -158,3 +158,9 @@ data class AlterarDatasRequest(
     val checkIn: String,
     val checkOut: String
 )
+
+/** PATCH /reservas/{codigo}/datas. diferencaCentavos > 0 virou um novo pagamento; < 0 é valor a devolver. */
+data class AlterarDatasResponse(
+    val reserva: ReservaResponse,
+    val diferencaCentavos: Long
+)

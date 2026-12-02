@@ -352,10 +352,6 @@ class CavernsListActivity : AppCompatActivity() {
     private fun fetchCaverns() {
         lifecycleScope.launch {
             val api = ApiClient.getApi(this@CavernsListActivity)
-            try {
-                api.getCavernasFiltros()
-            } catch (_: Exception) {}
-
             if (SessionManager(this@CavernsListActivity).isLoggedIn()) try {
                 val favResponse = api.getCavernasFavoritas()
                 if (favResponse.isSuccessful && favResponse.body() != null) {
