@@ -30,7 +30,9 @@ import com.example.hugabugahotel.ui.account.ProfileActivity
 import com.example.hugabugahotel.ui.caverns.CavernsListActivity
 import com.example.hugabugahotel.ui.home.HomeActivity
 import com.example.hugabugahotel.util.Formatos
+import com.example.hugabugahotel.util.FotosHotel
 import com.example.hugabugahotel.util.LanguageManager
+import com.example.hugabugahotel.util.carregarFoto
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointForward
@@ -61,6 +63,7 @@ class BanquetActivity : AppCompatActivity() {
 
         reservaCodigo = intent.getStringExtra("RESERVA_CODIGO")
         setupNavigation()
+        binding.bannerPhoto.carregarFoto(FotosHotel.BANQUETE_SALAO, binding.bannerPlaceholder)
 
         binding.menuList.layoutManager = LinearLayoutManager(this)
         binding.menuList.adapter = pratosAdapter

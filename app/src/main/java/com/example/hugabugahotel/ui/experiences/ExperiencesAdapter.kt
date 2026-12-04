@@ -6,9 +6,9 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import coil.load
 import com.example.hugabugahotel.R
 import com.example.hugabugahotel.data.model.AtividadeItem
+import com.example.hugabugahotel.util.carregarFoto
 import java.util.Locale
 
 class ExperiencesAdapter(
@@ -22,6 +22,8 @@ class ExperiencesAdapter(
     }
 
     class FeaturedViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val photo: ImageView = view.findViewById(R.id.ivFeaturedPhoto)
+        val placeholder: View = view.findViewById(R.id.ivFeaturedPlaceholder)
         val title: TextView = view.findViewById(R.id.tvFeaturedTitle)
         val desc: TextView = view.findViewById(R.id.tvFeaturedDesc)
         val price: TextView = view.findViewById(R.id.tvFeaturedPrice)
@@ -30,6 +32,7 @@ class ExperiencesAdapter(
 
     class NormalViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val photo: ImageView = view.findViewById(R.id.photo)
+        val placeholder: View = view.findViewById(R.id.photoPlaceholder)
         val title: TextView = view.findViewById(R.id.title)
         val meta: TextView = view.findViewById(R.id.meta)
         val price: TextView = view.findViewById(R.id.price)
@@ -56,6 +59,7 @@ class ExperiencesAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val item = items[position]
         if (holder is FeaturedViewHolder) {
+            holder.photo.carregarFoto(item.fotoUrl, holder.placeholder)
             holder.title.text = item.displayNome
             holder.desc.text = item.descricao ?: "Atividade em destaque da tribo"
             holder.price.text = if (item.precoCentavos == 0L) "Grátis" else com.example.hugabugahotel.util.Formatos.reais(item.precoCentavos)
@@ -74,11 +78,7 @@ class ExperiencesAdapter(
             holder.price.text = if (item.precoCentavos == 0L) "Grátis" else com.example.hugabugahotel.util.Formatos.reais(item.precoCentavos)
             holder.spots.text = "Reservar"
 
-            if (!item.fotoUrl.isNullOrEmpty()) {
-                holder.photo.load(item.fotoUrl) {
-                    crossfade(true)
-                }
-            }
+            holder.photo.carregarFoto(item.fotoUrl, holder.placeholder)
 
             holder.itemView.setOnClickListener {
                 onItemClick?.invoke(item)

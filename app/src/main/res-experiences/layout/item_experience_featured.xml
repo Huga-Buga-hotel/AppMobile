@@ -8,6 +8,28 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_marginBottom="@dimen/gap_m"
+        android:background="@drawable/bg_photo_placeholder">
+
+        <ImageView
+            android:id="@+id/ivFeaturedPhoto"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop" />
+
+        <ImageView
+            android:id="@+id/ivFeaturedPlaceholder"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_image_placeholder" />
+    </FrameLayout>
+
     <TextView
         android:id="@+id/tvFeaturedBadge"
         android:layout_width="wrap_content"

@@ -8,20 +8,26 @@
     android:orientation="horizontal"
     android:padding="12dp">
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="@dimen/thumb_size"
         android:layout_height="@dimen/thumb_size"
-        android:background="@drawable/bg_photo_placeholder"
-        android:gravity="center"
-        android:orientation="vertical">
+        android:background="@drawable/bg_photo_placeholder">
 
         <ImageView
             android:id="@+id/photo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop" />
+
+        <ImageView
+            android:id="@+id/photoPlaceholder"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:contentDescription="@string/photo_placeholder"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
             android:src="@drawable/ic_image_placeholder" />
-    </LinearLayout>
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="0dp"

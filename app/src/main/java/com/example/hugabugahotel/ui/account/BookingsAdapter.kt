@@ -4,6 +4,7 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.hugabugahotel.R
@@ -12,6 +13,7 @@ import com.example.hugabugahotel.data.model.ReservaResumoDto
 import com.example.hugabugahotel.ui.checkout.VoucherActivity
 import com.example.hugabugahotel.ui.experiences.ManageBookingActivity
 import com.example.hugabugahotel.util.Formatos
+import com.example.hugabugahotel.util.carregarFoto
 
 /** Uma estadia na lista, venha de /me/reservas (com conta) ou de /reservas/{codigo} (sem conta). */
 data class BookingItem(
@@ -24,15 +26,16 @@ data class BookingItem(
     val status: String,
     val pago: Boolean,
     val diasParaCheckIn: Int?,
-    val podeAvaliar: Boolean
+    val podeAvaliar: Boolean,
+    val fotoUrl: String?
 ) {
     companion object {
         fun de(r: ReservaResumoDto) = BookingItem(r.codigo, r.cavernaNome.orEmpty(), r.checkIn, r.checkOut,
-            r.adultos + r.criancas, r.total, r.status, r.pago, r.diasParaCheckIn, r.podeAvaliar)
+            r.adultos + r.criancas, r.total, r.status, r.pago, r.diasParaCheckIn, r.podeAvaliar, r.fotoUrl)
 
         /** Sem conta não há avaliação (a API exige a conta que reservou). */
         fun de(r: ReservaResponse) = BookingItem(r.codigo, r.cavernaNome, r.checkIn, r.checkOut,
-            r.adultos + r.criancas, r.total, r.status, r.pago, null, false)
+            r.adultos + r.criancas, r.total, r.status, r.pago, null, false, r.fotoUrl)
     }
 }
 
@@ -49,6 +52,8 @@ class BookingsAdapter(
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val tvBookingStatus: TextView = view.findViewById(R.id.tvBookingStatus)
         val tvBookingCode: TextView = view.findViewById(R.id.tvBookingCode)
+        val ivBookingPhoto: ImageView = view.findViewById(R.id.ivBookingPhoto)
+        val ivBookingPlaceholder: View = view.findViewById(R.id.ivBookingPlaceholder)
         val tvCavernTitle: TextView = view.findViewById(R.id.tvCavernTitle)
         val tvBookingDates: TextView = view.findViewById(R.id.tvBookingDates)
         val tvBookingTotalAndPeople: TextView = view.findViewById(R.id.tvBookingTotalAndPeople)
@@ -66,6 +71,7 @@ class BookingsAdapter(
         holder.tvBookingStatus.text = Formatos.status(item.status) +
             (item.diasParaCheckIn?.takeIf { it > 0 && currentTab == "proximas" }?.let { " · $it dias pra caverna" } ?: "")
         holder.tvBookingCode.text = item.codigo
+        holder.ivBookingPhoto.carregarFoto(item.fotoUrl, holder.ivBookingPlaceholder)
         holder.tvCavernTitle.text = item.cavernaNome
         holder.tvBookingDates.text = "${Formatos.dataCompleta(item.checkIn)} – ${Formatos.dataCompleta(item.checkOut)}"
         holder.tvBookingTotalAndPeople.text =

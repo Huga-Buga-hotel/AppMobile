@@ -494,6 +494,7 @@ class CavernDetailActivity : AppCompatActivity() {
                         putExtra("TOTAL_CENTAVOS", reserva.total)
                         putExtra("NOITES", reserva.noites)
                         putExtra("CAVERN_NOME", reserva.cavernaNome)
+                        putExtra("CAVERN_FOTO", reserva.fotoUrl)
                         putExtra("RESPONSAVEL_EMAIL", reserva.responsavelEmail)
                     }
                     startActivity(intent)
