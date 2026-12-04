@@ -4,6 +4,7 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -15,6 +16,7 @@ import com.example.hugabugahotel.util.Formatos
 import com.example.hugabugahotel.util.Mascaras
 import com.example.hugabugahotel.util.Mascaras.mascaraCpf
 import com.example.hugabugahotel.util.Mascaras.mascaraTelefone
+import com.example.hugabugahotel.util.carregarFoto
 import com.example.hugabugahotel.data.api.SessionManager
 import com.example.hugabugahotel.data.model.HospedeDto
 import com.example.hugabugahotel.data.model.HospedesRequest
@@ -166,6 +168,8 @@ class CheckoutStep1Activity : AppCompatActivity() {
 
     private fun bindBookingSummary() {
         binding.root.findViewById<TextView>(R.id.tvSummaryCavernName)?.text = cavernName
+        binding.root.findViewById<ImageView>(R.id.ivSummaryPhoto)
+            ?.carregarFoto(intent.getStringExtra("CAVERN_FOTO"), binding.root.findViewById(R.id.ivSummaryPlaceholder))
         binding.root.findViewById<TextView>(R.id.tvSummaryCheckIn)?.text = checkInDisplay
         binding.root.findViewById<TextView>(R.id.tvSummaryCheckOut)?.text = checkOutDisplay
 

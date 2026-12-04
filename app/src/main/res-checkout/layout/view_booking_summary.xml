@@ -25,6 +25,14 @@
             android:background="@drawable/bg_photo_placeholder">
 
             <ImageView
+                android:id="@+id/ivSummaryPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop" />
+
+            <ImageView
+                android:id="@+id/ivSummaryPlaceholder"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_gravity="center"

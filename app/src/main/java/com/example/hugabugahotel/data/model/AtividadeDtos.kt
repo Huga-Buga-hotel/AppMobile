@@ -16,7 +16,7 @@ data class AtividadeItem(
     /** POR_PESSOA ou POR_CRIANCA. */
     val cobranca: String? = null,
     val destaque: String? = null,
-    /** A API ainda não tem foto de atividade: o card mostra o placeholder. */
+    /** Caminho relativo à raiz do servidor (ex.: /fotos/atividades/x.jpg). Nulo: o card mostra o placeholder. */
     val fotoUrl: String? = null
 ) {
     val displayNome: String get() = nome

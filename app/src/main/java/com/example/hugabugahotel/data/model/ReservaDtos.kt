@@ -118,7 +118,9 @@ data class ReservaResponse(
     val desconto: Long = 0,
     val total: Long = 0,
     val pago: Boolean = false,
-    val checkinOnlineEm: String? = null
+    val checkinOnlineEm: String? = null,
+    /** Foto principal da caverna, com caminho relativo à raiz do servidor. */
+    val fotoUrl: String? = null
 )
 
 data class CancelarResponse(

@@ -5,6 +5,8 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.hugabugahotel.databinding.ActivityOnboardingBinding
 import com.example.hugabugahotel.ui.home.HomeActivity
+import com.example.hugabugahotel.util.FotosHotel
+import com.example.hugabugahotel.util.carregarFoto
 
 class OnboardingActivity : AppCompatActivity() {
 
@@ -14,6 +16,7 @@ class OnboardingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityOnboardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.ivOnboardingPhoto.carregarFoto(FotosHotel.ENTRADA, binding.ivOnboardingPlaceholder)
 
         binding.btnSkip.setOnClickListener {
             irParaHome()

@@ -16,7 +16,9 @@ import com.example.hugabugahotel.data.api.ApiClient
 import com.example.hugabugahotel.data.api.SessionManager
 import com.example.hugabugahotel.databinding.ActivityHomeBinding
 import com.example.hugabugahotel.ui.caverns.CavernsListActivity
+import com.example.hugabugahotel.util.FotosHotel
 import com.example.hugabugahotel.util.LanguageManager
+import com.example.hugabugahotel.util.carregarFoto
 import com.example.hugabugahotel.util.setupMainNavigation
 import com.google.android.material.datepicker.MaterialDatePicker
 import kotlinx.coroutines.launch
@@ -41,6 +43,7 @@ class HomeActivity : AppCompatActivity() {
 
         setupNavigation()
         setupSearchCard()
+        binding.ivHeroPhoto.carregarFoto(FotosHotel.ENTRADA, binding.heroPlaceholder)
         binding.tvMarqueeBanner.isSelected = true // o marquee só anda com a view selecionada
         fetchTribeMembersFromProfile()
     }
@@ -59,7 +62,8 @@ class HomeActivity : AppCompatActivity() {
         binding.tvHomeTitle2.text = LanguageManager.get(this, "home_title_2")
         binding.tvHomeDesc.text = LanguageManager.get(this, "home_desc")
 
-        binding.root.findViewById<TextView>(R.id.tvPhotoAlt)?.text = LanguageManager.get(this, "home_photo_alt")
+        binding.tvPhotoAlt.text = LanguageManager.get(this, "home_photo_alt")
+        binding.ivHeroPhoto.contentDescription = binding.tvPhotoAlt.text
         binding.root.findViewById<TextView>(R.id.tvRatingText)?.text = LanguageManager.get(this, "home_rating")
         binding.root.findViewById<TextView>(R.id.tvBadgeText)?.text = LanguageManager.get(this, "home_badge")
         binding.root.findViewById<TextView>(R.id.tvMarqueeBanner)?.text = LanguageManager.get(this, "marquee_text")
