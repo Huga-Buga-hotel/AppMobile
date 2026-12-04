@@ -30,9 +30,11 @@ Aplicativo Android do **Huga Buga Hotel** (projeto de conclusão de curso). Cons
 
 ## 🚀 Como executar
 
-1. Suba o backend (no repositório do backend: `docker compose up -d` ou `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev`).
+1. Suba o backend. Para ter também o Bugão e o site, use o **ambiente completo** (um comando, no README do [Backend-Huga-Buga](../Backend-Huga-Buga)). Só banco + API: `docker compose up -d` no repositório do backend. Confira em http://localhost:8080/api/v1/health → `{"status":"UP"}`.
 2. Abra este projeto no **Android Studio** e sincronize o Gradle.
 3. Rode no **emulador** (API 26+). No debug o app usa `http://10.0.2.2:8080/api/v1/`, que é o `localhost` do seu computador visto pelo emulador.
+
+> **Confira o aparelho antes do ▶.** Com um celular no USB, o Android Studio pode escolher ele em vez do emulador. No celular o endereço `10.0.2.2` não existe: nada carrega e nenhuma ação funciona. Escolha o emulador na lista ao lado do ▶ ou siga uma das opções de celular abaixo.
 
 ### Celular físico na mesma rede Wi-Fi
 
@@ -51,6 +53,8 @@ adb reverse tcp:8080 tcp:8080
 ./gradlew installDebug -Phugabuga.apiUrlDebug=http://localhost:8080/api/v1/
 ```
 
+Abra o app pelo ícone, não pelo ▶ do Studio (ele reinstala a versão do emulador). Se desplugar o cabo, rode o `adb reverse` de novo.
+
 > Para não digitar o `-P` toda vez, coloque `hugabuga.apiUrlDebug=...` no **seu** `~/.gradle/gradle.properties`.
 > Não coloque no `gradle.properties` do projeto: ele é versionado e quebraria o emulador dos colegas.
 
@@ -64,11 +68,21 @@ O release só aceita **HTTPS** (`usesCleartextTraffic=false`). Informe a URL pú
 
 Ou deixe fixo em `~/.gradle/gradle.properties` (`hugabuga.apiUrl=...`). O APK sai sem assinatura; para instalar/publicar, assine com a sua keystore (Android Studio → *Build → Generate Signed App Bundle / APK*).
 
+### Nada carrega ou as fotos não aparecem?
+
+| Verifique | Como |
+|---|---|
+| A API está no ar? | http://localhost:8080/api/v1/health no computador |
+| É a API do Huga Buga na porta 8080? | `docker ps`: quem publica a 8080 deve ser o `hugabuga-api`, não outro projeto |
+| O app está no emulador? | veja o aviso acima; no celular, use uma das opções próprias |
+| Para onde o app está chamando? | Logcat, filtro `okhttp` (mostra a URL e o erro) |
+
 ## 🧪 Dados de teste (seed do backend)
 
 | Item | Valor |
 |---|---|
 | Visitante | `marina.souza@example.com` / `Uga!Buga2026` |
+| CPF da Marina (pedido no checkout) | `123.456.789-09` |
 | Cartão aprovado | `4111 1111 1111 1111`, validade `12/30`, CVV `123` |
 | Cartão recusado | final `0002` (saldo) ou `0069` (vencido) |
 | Cupom | `UGABUGA10` |
@@ -81,11 +95,17 @@ app/src/main/java/com/example/hugabugahotel/
 ├── data/api/     ApiClient (URL por build, token, refresh), HugaBugaApi (rotas), ApiErrors, SessionManager
 ├── data/model/   DTOs espelhando os records do backend (centavos e datas ISO)
 ├── ui/           Telas por área: home, caverns, checkout, account, experiences, banquet, states, auth
-└── util/         Formatos (R$ e datas), Uploads (fotos), LanguageManager e Idiomas, QrCodeUtils, AppScope
+└── util/         Formatos (R$ e datas), Fotos e Urls (fotos da API), Uploads (fotos da avaliação), LanguageManager e Idiomas, QrCodeUtils, AppScope
 app/src/main/res-*/  Recursos separados por área (home, caverns, checkout, account, experiences, states)
 ```
 
+## 🖼️ Fotos
+
+As fotos das cavernas, das atividades e do hotel são as mesmas do site e vêm da API com caminho relativo (`/fotos/...`). `ApiClient.urlArquivo()` monta a URL completa e `ImageView.carregarFoto()` (`util/Fotos.kt`) carrega com o Coil, mantendo o placeholder enquanto a foto não chega ou se ela falhar. Créditos em `CREDITOS-FOTOS.md`, no repositório do backend.
+
 ## ⏳ Pendências conhecidas
+
+- **Onboarding e telas de aviso** (`ui/states`): existem no projeto, mas nenhuma tela as abre hoje; o app começa no login.
 
 - **Login com Google/Apple:** os botões são só visuais (exigem credenciais OAuth).
 - **Notificações:** são locais (ex.: alerta de vaga criado). O backend não tem caixa de notificações nem push.
